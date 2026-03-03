@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+  <!-- Primary Meta Tags (static; title is updated dynamically via JS) -->
+  <title>RebaNow · Add Comment & Movie Reviews</title>
+  <meta name="title" content="RebaNow · Add Comment & Movie Reviews">
+  <meta name="description" content="Share your thoughts on the latest movies. Read reviews, rate films, and join the conversation on RebaNow. Your opinion matters!">
+  <meta name="keywords" content="movie comments, film reviews, user ratings, Kinyarwanda movies, RebaNow feedback">
+  <meta name="author" content="RebaNow">
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow">
+  <meta name="theme-color" content="#ff1a1a">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://rebanow.vercel.app/watch.html">
+
+  <!-- Sitemap -->
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="./sitemap.xml">
+
+  <!-- Favicon (replace with your actual favicon paths) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./logo.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./logo.png">
+  <link rel="apple-touch-icon" href="./logo.png">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rebanow.vercel.app/watch.html">
+  <meta property="og:title" content="RebaNow · Add Comment & Movie Reviews">
+  <meta property="og:description" content="Share your thoughts on the latest movies. Read reviews, rate films, and join the conversation on RebaNow.">
+  <meta property="og:image" content="https://rebanow.vercel.app/facebook.png"> <!-- Replace with actual OG image -->
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://rebanow.vercel.app/watch.html">
+  <meta property="twitter:title" content="RebaNow · Add Comment & Movie Reviews">
+  <meta property="twitter:description" content="Share your thoughts on the latest movies. Read reviews, rate films, and join the conversation on RebaNow.">
+  <meta property="twitter:image" content="https://rebanow.vercel.app/twiter.png"> <!-- Replace with actual Twitter card image -->
+
+  <!-- Microsoft Tiles -->
+  <meta name="msapplication-TileColor" content="#ff1a1a">
+  <meta name="msapplication-TileImage" content="/mstile-144x144.png">
+
+  <!-- Structured Data (JSON-LD) for this page -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Add Comment & Movie Reviews",
+    "url": "https://rebanow.vercel.app/watch.html",
+    "description": "Share your thoughts on the latest movies. Read reviews, rate films, and join the conversation on RebaNow.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RebaNow",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://rebanow.vercel.app/logo.png"
+      }
+    },
+    "mainEntity": {
+      "@type": "ItemPage",
+      "name": "Movie Comment Page"
+    }
+  }
+  </script>
+
+  <!-- Preconnect and existing styles (unchanged) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- Your existing styles (kept exactly as before) -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0a0a;
+      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc0IiBudW1PY3RhdmVzPSIzIiAvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNmKSIgb3BhY2l0eT0iMC4wNCIgLz48L3N2Zz4=');
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      padding: 1rem;
+      min-height: 100vh;
+    }
+
+    /* Main container with left sidebar + content */
+    .comment-page {
+      display: flex;
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Left vertical toolbar - desktop */
+    .toolbar {
+      position: sticky;
+      top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: rgba(20,20,20,0.7);
+      backdrop-filter: blur(15px);
+      border-radius: 40px;
+      padding: 1.2rem 0.5rem;
+      border: 1px solid rgba(255,255,255,0.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      height: fit-content;
+      width: 70px;
+      align-items: center;
+    }
+
+    .toolbar a {
+      color: #b3b3b3;
+      font-size: 1.3rem;
+      padding: 0.6rem;
+      border-radius: 50%;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      width: 45px;
+      height: 45px;
+    }
+
+    .toolbar a:hover,
+    .toolbar a.active {
+      color: #ff1a1a;
+      background: rgba(255,26,26,0.1);
+      transform: scale(1.1);
+    }
+
+    /* Mobile bottom navigation */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(10,10,10,0.9);
+      backdrop-filter: blur(15px);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 0.5rem 1rem;
+      z-index: 1000;
+      justify-content: space-around;
+      align-items: center;
+    }
+    .bottom-nav a {
+      color: #b3b3b3;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.7rem;
+      transition: color 0.2s;
+    }
+    .bottom-nav a i {
+      font-size: 1.3rem;
+      margin-bottom: 0.2rem;
+    }
+    .bottom-nav a span {
+      font-size: 0.7rem;
+    }
+    .bottom-nav a.active,
+    .bottom-nav a:hover {
+      color: #ff1a1a;
+    }
+
+    /* Main content */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* Movie header (optional) */
+    .movie-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(20,20,20,0.4);
+      backdrop-filter: blur(5px);
+      border-radius: 60px;
+      padding: 0.8rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .movie-header img {
+      width: 50px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .movie-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .movie-header p {
+      color: #b3b3b3;
+      font-size: 0.9rem;
+    }
+
+    /* Comment form */
+    .comment-form {
+      background: rgba(20,20,20,0.6);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.05);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .comment-form h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #ff1a1a;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #b3b3b3;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      color: white;
+      font-size: 1rem;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #ff1a1a;
+      box-shadow: 0 0 0 3px rgba(255,26,26,0.2);
+    }
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .rating-select {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .rating-select i {
+      font-size: 1.5rem;
+      color: #b3b3b3;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .rating-select i:hover,
+    .rating-select i.active {
+      color: #ffb400;
+    }
+    .submit-btn {
+      background: #ff1a1a;
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      width: 100%;
+      margin-top: 1rem;
+    }
+    .submit-btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(255,26,26,0.4);
+    }
+
+    /* Recent comments */
+    .comments-section {
+      background: rgba(20,20,20,0.4);
+      backdrop-filter: blur(5px);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .comments-section h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      color: #ff1a1a;
+    }
+    .comment-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .comment-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .comment-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #444;
+    }
+    .comment-content {
+      flex: 1;
+    }
+    .comment-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .comment-header strong {
+      color: #ff1a1a;
+    }
+    .comment-header .stars {
+      color: #ffb400;
+      font-size: 0.8rem;
+    }
+    .comment-header .date {
+      color: #666;
+      font-size: 0.8rem;
+    }
+    .comment-text {
+      color: #ddd;
+      font-size: 0.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 0.5rem 0.5rem 4rem;
+      }
+      .comment-page {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .toolbar {
+        display: none;
+      }
+      .bottom-nav {
+        display: flex;
+      }
+      .movie-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Everything below is exactly as you wrote it – no changes -->
+  <div class="comment-page">
+    <!-- Left toolbar desktop -->
+    <div class="toolbar">
+      <a href="index.html" title="Home"><i class="fas fa-home"></i></a>
+      <a href="search.html" title="Search"><i class="fas fa-search"></i></a>
+      <a href="watch.html" class="active" title="Add comment"><i class="fas fa-plus"></i></a>
+      <a href="contact.html" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <!-- Bottom navigation mobile -->
+    <div class="bottom-nav">
+      <a href="home.html"><i class="fas fa-home"></i><span>Home</span></a>
+      <a href="search.html"><i class="fas fa-search"></i><span>Search</span></a>
+      <a href="watch.html" class="active"><i class="fas fa-plus"></i><span>Add</span></a>
+      <a href="contact.html"><i class="fab fa-whatsapp"></i><span>Join</span></a>
+    </div>
+
+    <!-- Main content -->
+    <div class="content">
+      <!-- Movie context (dynamic) -->
+      <div class="movie-header" id="movieHeader" style="display:none;">
+        <img id="moviePoster" src="" alt="Movie poster">
+        <div>
+          <h2 id="movieTitle"></h2>
+          <p id="movieMeta"></p>
+        </div>
+      </div>
+
+      <!-- Add comment form -->
+      <div class="comment-form">
+        <h3>Add Your Comment</h3>
+        <form id="commentForm">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="commentName" placeholder="e.g. Gaheza Simba" required>
+          </div>
+          <div class="form-group">
+            <label>Rating</label>
+            <div class="rating-select" id="ratingStars">
+              <i class="far fa-star" data-value="1"></i>
+              <i class="far fa-star" data-value="2"></i>
+              <i class="far fa-star" data-value="3"></i>
+              <i class="far fa-star" data-value="4"></i>
+              <i class="far fa-star" data-value="5"></i>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Your Comment</label>
+            <textarea id="commentText" placeholder="What did you think about this movie?"></textarea>
+          </div>
+          <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Post Comment</button>
+        </form>
+      </div>
+
+      <!-- Recent comments (dynamic) -->
+      <div class="comments-section">
+        <h3 id="commentsTitle">Recent Comments</h3>
+        <div id="commentsList">
+          <p style="color:#666;padding:1rem 0;">Loading comments...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const movieId = urlParams.get('id') || 1;
+    let selectedRating = 0;
+
+    // Load movie info and comments
+    async function loadMovieData() {
+      try {
+        const response = await RebaNowAPI.getMovie(movieId);
+        const movie = response.data;
+
+        // Show movie header
+        document.getElementById('moviePoster').src = movie.poster_url;
+        document.getElementById('movieTitle').textContent = movie.title;
+        document.getElementById('movieMeta').textContent = `${movie.category ? movie.category.name : ''} · ${movie.release_year || ''}`;
+        document.getElementById('movieHeader').style.display = 'flex';
+
+        // Update page title
+        document.title = `RebaNow · Comment on ${movie.title}`;
+
+        // Load comments
+        loadComments();
+      } catch (error) {
+        console.error('Failed to load movie:', error);
+      }
+    }
+
+    async function loadComments() {
+      try {
+        const response = await RebaNowAPI.getComments(movieId);
+        const comments = response.data || [];
+
+        document.getElementById('commentsTitle').textContent = `Recent Comments (${comments.length})`;
+
+        if (comments.length === 0) {
+          document.getElementById('commentsList').innerHTML = '<p style="color:#666;padding:1rem 0;">No comments yet. Be the first!</p>';
+          return;
+        }
+
+        document.getElementById('commentsList').innerHTML = comments.map((c, i) => `
+          <div class="comment-item">
+            <div class="comment-avatar"></div>
+            <div class="comment-content">
+              <div class="comment-header">
+                <strong>${escapeHtml(c.author_name)}</strong>
+                <span class="stars">${ratingStarsHTML(c.rating)}</span>
+                <span class="date">${timeAgo(c.created_at)}</span>
+              </div>
+              <div class="comment-text">${escapeHtml(c.content)}</div>
+            </div>
+          </div>
+        `).join('');
+      } catch (error) {
+        document.getElementById('commentsList').innerHTML = '<p style="color:#ff1a1a;">Failed to load comments.</p>';
+      }
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Rating star interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      loadMovieData();
+
+      const stars = document.querySelectorAll('#ratingStars i');
+      stars.forEach(star => {
+        star.addEventListener('click', function() {
+          selectedRating = parseInt(this.getAttribute('data-value'));
+          stars.forEach(s => {
+            s.classList.remove('fas', 'active');
+            s.classList.add('far');
+          });
+          for (let i = 0; i < selectedRating; i++) {
+            stars[i].classList.remove('far');
+            stars[i].classList.add('fas', 'active');
+          }
+        });
+      });
+
+      // Form submission
+      document.getElementById('commentForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('commentName').value.trim();
+        const content = document.getElementById('commentText').value.trim();
+
+        if (!name || !content) {
+          alert('Please fill in your name and comment.');
+          return;
+        }
+
+        try {
+          const result = await RebaNowAPI.addComment(movieId, {
+            author_name: name,
+            content: content,
+            rating: selectedRating || 5,
+          });
+
+          if (result.success) {
+            // Reset form
+            document.getElementById('commentName').value = '';
+            document.getElementById('commentText').value = '';
+            selectedRating = 0;
+            document.querySelectorAll('#ratingStars i').forEach(s => {
+              s.classList.remove('fas', 'active');
+              s.classList.add('far');
+            });
+
+            // Reload comments
+            loadComments();
+            alert('Comment posted successfully!');
+          }
+        } catch (error) {
+          alert('Failed to post comment: ' + error.message);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

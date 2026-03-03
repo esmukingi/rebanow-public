@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Homepage -->
+  <url>
+    <loc>https://rebanow.vercel.app/</loc>
+    <lastmod>2026-03-03</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Search page -->
+  <url>
+    <loc>https://rebanow.vercel.app/search.html</loc>
+    <lastmod>2026-03-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Add / watch page (your "Add comment" link) -->
+  <url>
+    <loc>https://rebanow.vercel.app/watch.html</loc>
+    <lastmod>2026-03-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- Contact / WhatsApp page -->
+  <url>
+    <loc>https://rebanow.vercel.app/contact.html</loc>
+    <lastmod>2026-03-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- 
+    For individual movie pages (e.g., movie.html?id=1), 
+    you should generate them dynamically. 
+    Example if you have a few fixed movies:
+  <url>
+    <loc>https://rebanow.vercel.app/movie.html?id=1</loc>
+    <lastmod>2026-03-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  -->
+</urlset>

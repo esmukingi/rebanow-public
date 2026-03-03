@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+  <!-- Primary Meta Tags -->
+  <title>RebaNow - Watch Free Movies Online | Latest Movies & Trending</title>
+  <meta name="title" content="RebaNow - Watch Free Movies Online | Latest Movies & Trending">
+  <meta name="description" content="RebaNow offers the latest movies, trending hits, and timeless classics. Stream free instantly. New uploads daily. No sign-up required.">
+  <meta name="keywords" content="free movies, watch online, latest movies, trending movies, stream movies, RebaNow, movie streaming">
+  <meta name="author" content="RebaNow">
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow">
+  <meta name="theme-color" content="#ff1a1a">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://rebanow.vercel.app/">
+
+  <!-- Sitemap (create a sitemap.xml and place it in your root) -->
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="./sitemap.xml">
+
+  <!-- Favicon (replace with your actual favicon paths) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./logo.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./logo.png">
+  <link rel="apple-touch-icon" href="./logo.png">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rebanow.vercel.app/">
+  <meta property="og:title" content="RebaNow - Watch Free Movies Online">
+  <meta property="og:description" content="RebaNow offers the latest movies, trending hits, and timeless classics. Stream free instantly. New uploads daily.">
+  <meta property="og:image" content="https://rebanow.vercel.app/facebook.png"> <!-- Replace with your actual OG image -->
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://rebanow.vercel.app/">
+  <meta property="twitter:title" content="RebaNow - Watch Free Movies Online">
+  <meta property="twitter:description" content="RebaNow offers the latest movies, trending hits, and timeless classics. Stream free instantly. New uploads daily.">
+  <meta property="twitter:image" content="https://rebanow.vercel.app/twiter.png"> <!-- Replace with actual Twitter card image -->
+
+  <!-- Microsoft Tiles -->
+  <meta name="msapplication-TileColor" content="#ff1a1a">
+  <meta name="msapplication-TileImage" content="/mstile-144x144.png">
+
+  <!-- Structured Data (JSON-LD) for Website -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "RebaNow",
+    "url": "https://rebanow.vercel.app/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://rebanow.vercel.app/search.html?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    },
+    "description": "Watch the latest movies online for free. RebaNow offers trending hits, new releases, and classic films. Stream instantly.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RebaNow",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://rebanow.vercel.app/logo.png"
+      }
+    }
+  }
+  </script>
+
+  <!-- Preconnect and existing styles (unchanged) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- Your existing styles (kept exactly as before) -->
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background-color: #0a0a0a; color: #fff; font-family: 'Inter', sans-serif; line-height: 1.5; padding: 1rem; }
+    .movie-showcase { display: flex; gap: 1.5rem; max-width: 1400px; margin: 0 auto; }
+    .toolbar { position: sticky; top: 2rem; display: flex; flex-direction: column; gap: 1rem; background: rgba(20,20,20,0.7); backdrop-filter: blur(15px); border-radius: 40px; padding: 1.2rem 0.5rem; border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 10px 20px rgba(0,0,0,0.3); height: fit-content; width: 70px; align-items: center; }
+    .toolbar a { color: #b3b3b3; font-size: 1.3rem; padding: 0.6rem; border-radius: 50%; transition: all 0.2s; display: flex; align-items: center; justify-content: center; text-decoration: none; width: 45px; height: 45px; }
+    .toolbar a:hover, .toolbar a.active { color: #ff1a1a; background: rgba(255,26,26,0.1); transform: scale(1.1); }
+    .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(10,10,10,0.9); backdrop-filter: blur(15px); border-top: 1px solid rgba(255,255,255,0.05); padding: 0.5rem 1rem; z-index: 1000; justify-content: space-around; align-items: center; }
+    .bottom-nav a { color: #b3b3b3; text-decoration: none; display: flex; flex-direction: column; align-items: center; font-size: 0.7rem; transition: color 0.2s; }
+    .bottom-nav a i { font-size: 1.3rem; margin-bottom: 0.2rem; }
+    .bottom-nav a span { font-size: 0.7rem; }
+    .bottom-nav a.active, .bottom-nav a:hover { color: #ff1a1a; }
+    .content { flex: 1; }
+
+    /* Hero slider - updated for full poster visibility */
+    .hero { position: relative; width: 100%; height: 600px; background-color: #1a1a1a; border-radius: 20px; overflow: hidden; margin-bottom: 2rem; }
+    .hero-slider { position: relative; width: 100%; height: 100%; }
+    .hero-slide { position: absolute; inset: 0; background-color: #1a1a1a; background-size: cover; background-repeat: no-repeat; background-position: center; opacity: 0; transition: opacity 0.5s ease-in-out; display: flex; align-items: flex-end; }
+    .hero-slide.active { opacity: 1; }
+    .hero-slide::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%); pointer-events: none; z-index: 1; }
+    .hero-overlay { position: relative; z-index: 2; padding: 2rem; display: flex; flex-direction: column; gap: 1rem; width: 100%; }
+
+    /* Logo - smaller now */
+    .hero-logo { position: absolute; top: 20px; left: 20px; font-size: 1.5rem; font-weight: 900; color: #ff1a1a; text-transform: uppercase; letter-spacing: -1px; text-shadow: 0 0 8px rgba(255,26,26,0.5); z-index: 10; }
+
+    /* Dots and navigation */
+    .hero-dots { position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%); display: flex; gap: 0.5rem; z-index: 10; }
+    .hero-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: all 0.3s; }
+    .hero-dot:hover { background: rgba(255,255,255,0.7); }
+    .hero-dot.active { background: #ff1a1a; transform: scale(1.2); }
+    .hero-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; z-index: 10; transition: all 0.3s; display: flex; align-items: center; justify-content: center; }
+    .hero-nav:hover { background: #ff1a1a; }
+    .hero-nav.prev { left: 20px; }
+    .hero-nav.next { right: 20px; }
+
+    .hero h1 { font-family: 'Montserrat', sans-serif; font-size: 2.5rem; font-weight: 900; }
+    .hero .movie-meta { display: flex; gap: 1rem; color: #b3b3b3; font-size: 0.9rem; flex-wrap: wrap; align-items: center; }
+    .hero .category { background: rgba(255,26,26,0.2); color: #ff1a1a; padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+    .hero p { color: #ccc; font-size: 1rem; max-width: 600px; }
+    .button-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-watch { background: #ff1a1a; color: white; border: none; font-weight: 700; padding: 0.8rem 2rem; border-radius: 60px; font-size: 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; }
+    .btn-watch:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(255,26,26,0.4); }
+    .btn-download { background: rgba(255,255,255,0.1); color: white; border: 2px solid rgba(255,255,255,0.3); font-weight: 600; padding: 0.8rem 2rem; border-radius: 60px; font-size: 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+    .btn-download:hover { background: rgba(255,255,255,0.2); }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin: 2rem 0 1rem; }
+    .section-header h2 { font-family: 'Montserrat', sans-serif; font-size: 1.5rem; color: #ff1a1a; }
+    .see-all { color: #b3b3b3; text-decoration: none; font-size: 0.9rem; }
+    .see-all:hover { color: #ff1a1a; }
+    .movie-row { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 1rem; }
+    .movie-card { flex: 0 0 150px; background: rgba(20,20,20,0.5); border-radius: 12px; overflow: hidden; cursor: pointer; transition: transform 0.2s; }
+    .movie-card:hover { transform: scale(1.05); }
+    .movie-card img { width: 100%; height: 200px; object-fit: cover; }
+    .movie-card .info { padding: 0.8rem; }
+    .movie-card h4 { font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 0.3rem; }
+    .movie-card p { font-size: 0.75rem; color: #888; }
+    .loading { text-align: center; padding: 2rem; color: #666; }
+    .loading i { font-size: 2rem; color: #ff1a1a; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 768px) { 
+      .toolbar { display: none; } 
+      .bottom-nav { display: flex; } 
+      .movie-showcase { flex-direction: column; } 
+      .hero h1 { font-size: 1.8rem; } 
+      .hero { min-height: 400px; }
+      .hero-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Everything below is exactly as you wrote it – no changes -->
+  <div class="movie-showcase">
+    <!-- Left toolbar desktop -->
+    <div class="toolbar">
+      <a href="index.html" class="active" title="Home"><i class="fas fa-home"></i></a>
+      <a href="search.html" title="Search"><i class="fas fa-search"></i></a>
+      <a href="watch.html" title="Add comment"><i class="fas fa-plus"></i></a>
+      <a href="contact.html" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <!-- Bottom navigation mobile -->
+    <div class="bottom-nav">
+      <a href="index.html" class="active"><i class="fas fa-home"></i><span>Home</span></a>
+      <a href="search.html"><i class="fas fa-search"></i><span>Search</span></a>
+      <a href="watch.html"><i class="fas fa-plus"></i><span>Add</span></a>
+      <a href="contact.html"><i class="fab fa-whatsapp"></i><span>Join</span></a>
+    </div>
+
+    <!-- Main content -->
+    <div class="content">
+      <!-- Hero Section -->
+      <div class="hero" id="heroSection">
+        <div class="hero-logo">RebaNow</div>
+        <div class="hero-slider" id="heroSlider">
+          <!-- Slides will be dynamically inserted here -->
+        </div>
+        <button class="hero-nav prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+        <button class="hero-nav next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+        <div class="hero-dots" id="heroDots"></div>
+      </div>
+
+      <!-- Trending Movies -->
+      <div class="section-header">
+        <h2>Trending Now</h2>
+        <a href="search.html?sort=trending" class="see-all">See All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="movie-row" id="trendingRow">
+        <div class="loading"><i class="fas fa-spinner"></i></div>
+      </div>
+
+      <!-- Latest Movies -->
+      <div class="section-header">
+        <h2>Latest Uploads</h2>
+        <a href="search.html?sort=latest" class="see-all">See All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="movie-row" id="latestRow">
+        <div class="loading"><i class="fas fa-spinner"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    // Slider state
+    let heroMovies = [];
+    let currentSlide = 0;
+    let slideInterval;
+
+    // Format views count
+    function formatViews(count) {
+      if (!count) return '0';
+      if (count >= 1000000) return (count / 1000000).toFixed(1) + 'M';
+      if (count >= 1000) return (count / 1000).toFixed(1) + 'k';
+      return count.toString();
+    }
+
+    // Escape HTML
+    function escapeHtml(text) {
+      if (!text) return '';
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Load homepage data
+    async function loadHomepage() {
+      try {
+        // Load latest 10 movies for hero slider
+        const latestRes = await RebaNowAPI.getLatest(1, 10);
+        console.log('Latest API response:', latestRes);
+        heroMovies = latestRes && latestRes.data ? latestRes.data : [];
+        console.log('Hero movies loaded:', heroMovies.length);
+        
+        renderHeroSlider();
+        
+        if (heroMovies.length > 0) {
+          startAutoSlide();
+        }
+
+        // Load trending movies
+        const trendingRes = await RebaNowAPI.getTrending(1, 10);
+        console.log('Trending API response:', trendingRes);
+        renderMovieRow('trendingRow', trendingRes && trendingRes.data ? trendingRes.data : []);
+
+        // Load latest movies (reuse the data from hero)
+        renderMovieRow('latestRow', heroMovies);
+
+      } catch (error) {
+        console.error('Failed to load homepage:', error);
+        heroMovies = [];
+        renderHeroSlider();
+      }
+    }
+
+    // Render hero slider
+    function renderHeroSlider() {
+      const slider = document.getElementById('heroSlider');
+      const dotsContainer = document.getElementById('heroDots');
+      
+      if (!heroMovies || heroMovies.length === 0) {
+        slider.innerHTML = '<div class="hero-slide active" style="background-color:#1a1a1a;background-image:url(https://via.placeholder.com/1920x1080/1a1a1a/ff1a1a?text=No+Movies+Available)"><div class="hero-overlay"><h1>No movies available</h1><p>Add movies from the admin panel</p></div></div>';
+        dotsContainer.innerHTML = '';
+        return;
+      }
+
+      // Build slides HTML
+      let slidesHtml = '';
+      heroMovies.forEach((movie, index) => {
+        // Use poster_url if available and not empty, otherwise placeholder
+        let posterUrl = '';
+        if (movie.poster_url && movie.poster_url.trim && movie.poster_url.trim() !== '') {
+          posterUrl = movie.poster_url;
+        } else {
+          posterUrl = 'https://via.placeholder.com/1920x1080/1a1a1a/ff1a1a?text=' + encodeURIComponent(movie.title || 'No Image');
+        }
+        
+        slidesHtml += `
+        <div class="hero-slide ${index === 0 ? 'active' : ''}" style="background-image: url('${posterUrl}'); background-size: cover; background-position: center;">
+          <div class="hero-overlay">
+            <h1>${escapeHtml(movie.title) || 'Untitled'}</h1>
+            <div class="movie-meta">
+              <span class="category">${movie.category ? movie.category.name : 'Movie'}</span>
+              <span>${formatViews(movie.views || 0)} views</span>
+            </div>
+            <p>${movie.description ? movie.description.substring(0, 200) + '...' : 'No description available.'}</p>
+            <div class="button-group">
+              <button class="btn-watch" onclick="goToMovie(${movie.id})"><i class="fas fa-play"></i> Watch Now</button>
+              ${movie.video_source_id ? `<a class="btn-download" href="https://en.savefrom.net/#url=https://www.youtube.com/watch?v=${movie.video_source_id}" target="_blank"><i class="fas fa-download"></i> Download</a>` : ''}
+            </div>
+          </div>
+        </div>`;
+      });
+      slider.innerHTML = slidesHtml;
+
+      // Render dots
+      dotsContainer.innerHTML = heroMovies.map((_, index) => `
+        <div class="hero-dot ${index === 0 ? 'active' : ''}" onclick="goToSlide(${index})"></div>
+      `).join('');
+    }
+
+    // Go to specific slide
+    function goToSlide(index) {
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.hero-dot');
+      
+      if (index < 0) index = heroMovies.length - 1;
+      if (index >= heroMovies.length) index = 0;
+
+      slides[currentSlide].classList.remove('active');
+      dots[currentSlide].classList.remove('active');
+
+      currentSlide = index;
+
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
+
+      // Reset auto-slide timer
+      startAutoSlide();
+    }
+
+    // Change slide by direction
+    function changeSlide(direction) {
+      goToSlide(currentSlide + direction);
+    }
+
+    // Go to movie
+    function goToMovie(movieId) {
+      window.location.href = `movie.html?id=${movieId}`;
+    }
+
+    // Auto-slide
+    function startAutoSlide() {
+      if (slideInterval) clearInterval(slideInterval);
+      slideInterval = setInterval(() => {
+        if (heroMovies.length > 1) {
+          goToSlide(currentSlide + 1);
+        }
+      }, 5000); // Change every 5 seconds
+    }
+
+    // Render movie row
+    function renderMovieRow(containerId, movies) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      if (!movies || movies.length === 0) {
+        container.innerHTML = '<p style="color:#666;padding:1rem;">No movies available yet.</p>';
+        return;
+      }
+
+      container.innerHTML = movies.map(m => {
+        // Use poster_url if available and not empty, otherwise placeholder
+        let posterUrl = 'https://via.placeholder.com/150x200/1a1a1a/ff1a1a?text=' + encodeURIComponent(m.title || 'No Image');
+        if (m.poster_url && m.poster_url.trim && m.poster_url.trim() !== '') {
+          posterUrl = m.poster_url;
+        }
+        return `
+        <div class="movie-card" onclick="window.location.href='movie.html?id=${m.id}'">
+          <img src="${posterUrl}" alt="${escapeHtml(m.title)}">
+          <div class="info">
+            <h4>${escapeHtml(m.title)}</h4>
+            <p>${formatViews(m.views || 0)} views</p>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // Load on page load
+    loadHomepage();
+  </script>
+</body>
+</html>

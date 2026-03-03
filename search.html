@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+  <!-- Primary Meta Tags -->
+  <title>RebaNow · Search Movies | Find & Stream Free Films</title>
+  <meta name="title" content="RebaNow · Search Movies | Find & Stream Free Films">
+  <meta name="description" content="Search and discover thousands of movies on RebaNow. Filter by genre, year, translator, and more. Watch free instantly.">
+  <meta name="keywords" content="movie search, free movies, film database, RebaNow search, Kinyarwanda movies, find films">
+  <meta name="author" content="RebaNow">
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow">
+  <meta name="theme-color" content="#ff1a1a">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://rebanow.vercel.app/search.html">
+
+  <!-- Sitemap -->
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+
+  <!-- Favicon (replace with your actual favicon paths) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rebanow.vercel.app/search.html">
+  <meta property="og:title" content="RebaNow · Search Movies">
+  <meta property="og:description" content="Search and discover thousands of movies on RebaNow. Filter by genre, year, translator, and more. Watch free instantly.">
+  <meta property="og:image" content="https://rebanow.vercel.app/og-image.jpg"> <!-- Replace with actual OG image -->
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://rebanow.vercel.app/search.html">
+  <meta property="twitter:title" content="RebaNow · Search Movies">
+  <meta property="twitter:description" content="Search and discover thousands of movies on RebaNow. Filter by genre, year, translator, and more. Watch free instantly.">
+  <meta property="twitter:image" content="https://rebanow.vercel.app/twitter-image.jpg"> <!-- Replace with actual Twitter card image -->
+
+  <!-- Microsoft Tiles -->
+  <meta name="msapplication-TileColor" content="#ff1a1a">
+  <meta name="msapplication-TileImage" content="/mstile-144x144.png">
+
+  <!-- Structured Data (JSON-LD) for this page -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SearchResultsPage",
+    "url": "https://rebanow.vercel.app/search.html",
+    "name": "Movie Search",
+    "description": "Search and discover thousands of movies on RebaNow. Filter by genre, year, translator, and more. Watch free instantly.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RebaNow",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://rebanow.vercel.app/logo.png"
+      }
+    },
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://rebanow.vercel.app/search.html?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <!-- Preconnect and existing styles (unchanged) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- Your existing styles (kept exactly as before) -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0a0a;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      padding: 1rem;
+    }
+
+    /* Main container with left sidebar + content */
+    .search-page {
+      display: flex;
+      gap: 1.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Left vertical toolbar - desktop */
+    .toolbar {
+      position: sticky;
+      top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: rgba(20,20,20,0.7);
+      backdrop-filter: blur(15px);
+      border-radius: 40px;
+      padding: 1.2rem 0.5rem;
+      border: 1px solid rgba(255,255,255,0.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      height: fit-content;
+      width: 70px;
+      align-items: center;
+    }
+
+    .toolbar a {
+      color: #b3b3b3;
+      font-size: 1.3rem;
+      padding: 0.6rem;
+      border-radius: 50%;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      width: 45px;
+      height: 45px;
+    }
+
+    .toolbar a:hover,
+    .toolbar a.active {
+      color: #ff1a1a;
+      background: rgba(255,26,26,0.1);
+      transform: scale(1.1);
+    }
+
+    /* Mobile bottom navigation */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(10,10,10,0.9);
+      backdrop-filter: blur(15px);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 0.5rem 1rem;
+      z-index: 1000;
+      justify-content: space-around;
+      align-items: center;
+    }
+    .bottom-nav a {
+      color: #b3b3b3;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.7rem;
+      transition: color 0.2s;
+    }
+    .bottom-nav a i {
+      font-size: 1.3rem;
+      margin-bottom: 0.2rem;
+    }
+    .bottom-nav a span {
+      font-size: 0.7rem;
+    }
+    .bottom-nav a.active,
+    .bottom-nav a:hover {
+      color: #ff1a1a;
+    }
+
+    /* Main content */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* Logo (small) */
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #ff1a1a;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      text-shadow: 0 0 8px rgba(255,26,26,0.5);
+    }
+
+    /* Search header */
+    .search-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: rgba(20,20,20,0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 60px;
+      padding: 0.3rem 0.3rem 0.3rem 1.5rem;
+    }
+    .search-bar i {
+      color: #b3b3b3;
+      font-size: 1.2rem;
+    }
+    .search-bar input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 0.8rem 1rem;
+      color: white;
+      font-size: 1rem;
+      outline: none;
+    }
+    .search-bar button {
+      background: #ff1a1a;
+      border: none;
+      color: white;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .search-bar button:hover {
+      transform: scale(1.02);
+    }
+
+    /* Filter section */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      background: rgba(20,20,20,0.4);
+      backdrop-filter: blur(5px);
+      border-radius: 40px;
+      padding: 0.8rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .filter-group label {
+      color: #b3b3b3;
+      font-size: 0.9rem;
+    }
+    .filter-select {
+      background: #1a1a1a;
+      color: white;
+      border: 1px solid #333;
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      outline: none;
+    }
+    .filter-select:hover {
+      border-color: #ff1a1a;
+    }
+
+    /* Active filter tags */
+    .active-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .filter-tag {
+      background: rgba(255,26,26,0.1);
+      border: 1px solid #ff1a1a;
+      color: #ff1a1a;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+    }
+    .filter-tag i {
+      font-size: 0.7rem;
+    }
+
+    /* Results count */
+    .results-count {
+      color: #b3b3b3;
+      font-size: 0.95rem;
+    }
+
+    /* Movie grid */
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 1.2rem;
+      margin: 1rem 0 2rem;
+    }
+    .movie-card {
+      background: #141414;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .movie-card:hover {
+      transform: scale(1.03) translateY(-3px);
+      box-shadow: 0 10px 18px -5px rgba(255,26,26,0.3);
+    }
+    .movie-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .movie-card .info {
+      padding: 0.8rem;
+    }
+    .movie-card h4 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .movie-card p {
+      font-size: 0.8rem;
+      color: #b3b3b3;
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+    .movie-card .stars {
+      color: #ffb400;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 2rem 0 1rem;
+    }
+    .page-item {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(20,20,20,0.6);
+      border: 1px solid #333;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .page-item.active,
+    .page-item:hover {
+      background: #ff1a1a;
+      border-color: #ff1a1a;
+    }
+
+    /* Recent searches */
+    .recent-searches {
+      margin-top: 1rem;
+    }
+    .recent-title {
+      color: #b3b3b3;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    .recent-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .recent-tag {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .recent-tag:hover {
+      background: rgba(255,26,26,0.2);
+      border-color: #ff1a1a;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+      body {
+        padding: 0.5rem 0.5rem 4rem;
+      }
+      .search-page {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .toolbar {
+        display: none;
+      }
+      .bottom-nav {
+        display: flex;
+      }
+      .filters {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem;
+      }
+      .filter-group {
+        justify-content: space-between;
+      }
+      .filter-select {
+        width: 60%;
+      }
+      .movie-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Everything below is exactly as you wrote it – no changes -->
+  <div class="search-page">
+    <!-- Left toolbar desktop -->
+    <div class="toolbar">
+      <a href="index.html" title="Home"><i class="fas fa-home"></i></a>
+      <a href="search.html" title="Search"><i class="fas fa-search"></i></a>
+      <a href="watch.html" title="Add comment"><i class="fas fa-plus"></i></a>
+      <a href="contact.html" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <!-- Bottom navigation mobile -->
+    <div class="bottom-nav">
+      <a href="index.html"><i class="fas fa-home"></i><span>Home</span></a>
+      <a href="search.html"><i class="fas fa-search"></i><span>Search</span></a>
+      <a href="watch.html"><i class="fas fa-plus"></i><span>Add</span></a>
+      <a href="contact.html"><i class="fab fa-whatsapp"></i><span>Join</span></a>
+    </div>
+
+    <!-- Main content -->
+    <div class="content">
+      <!-- Logo and search bar -->
+      <div class="search-header">
+        <div class="logo">RebaNow</div>
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search movies, series, translators...">
+          <button>Search</button>
+        </div>
+      </div>
+
+      <!-- Recent searches (loaded dynamically) -->
+      <div class="recent-searches">
+        <div class="recent-title">Recent searches</div>
+        <div class="recent-tags" id="recentTags">
+          <p style="color:#666;font-size:0.9rem;">Loading...</p>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters">
+        <div class="filter-group">
+          <label>Genre</label>
+          <select class="filter-select" id="genreFilter">
+            <option value="All">All</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Year</label>
+          <select class="filter-select" id="yearFilter">
+            <option value="All">All</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Translator</label>
+          <select class="filter-select" id="translatorFilter">
+            <option value="All">All</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Sort by</label>
+          <select class="filter-select" id="sortFilter">
+            <option value="Relevance">Relevance</option>
+            <option value="Latest">Latest</option>
+            <option value="Rating">Rating</option>
+            <option value="Most viewed">Most viewed</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active filters -->
+      <div class="active-filters" id="activeFilters"></div>
+
+      <!-- Results count -->
+      <div class="results-count" id="resultsCount">Loading...</div>
+
+      <!-- Loading state -->
+      <div id="searchLoading" style="text-align:center;padding:2rem;display:none;">
+        <i class="fas fa-spinner fa-spin" style="font-size:1.5rem;color:#ff1a1a;"></i>
+      </div>
+
+      <!-- Results grid -->
+      <div class="movie-grid" id="movieGrid"></div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    let currentPage = 1;
+    let currentQuery = '';
+
+    // Load categories, translators, and recent searches
+    async function loadFilters() {
+      try {
+        const [catRes, transRes, latestRes] = await Promise.all([
+          RebaNowAPI.getCategories(),
+          RebaNowAPI.getLatest(1, 5),
+          RebaNowAPI.getLatest(1, 5),
+        ]);
+
+        const genreSelect = document.getElementById('genreFilter');
+        catRes.data.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.name;
+          opt.textContent = c.name;
+          genreSelect.appendChild(opt);
+        });
+
+        const transSelect = document.getElementById('translatorFilter');
+        transRes.data.forEach(t => {
+          const opt = document.createElement('option');
+          opt.value = t.name;
+          opt.textContent = t.name;
+          transSelect.appendChild(opt);
+        });
+
+        // Load recent searches from latest movies
+        renderRecentSearches(latestRes.data || []);
+      } catch (error) {
+        console.error('Failed to load filters:', error);
+      }
+    }
+
+    function renderRecentSearches(movies) {
+      const container = document.getElementById('recentTags');
+      if (movies.length === 0) {
+        container.innerHTML = '<p style="color:#666;font-size:0.9rem;">No recent movies.</p>';
+        return;
+      }
+      container.innerHTML = movies.map(m => `
+        <span class="recent-tag" onclick="performSearch(1, '${escapeHtml(m.title)}')">${escapeHtml(m.title)}</span>
+      `).join('');
+    }
+
+    // Updated performSearch to accept optional query parameter
+    async function performSearch(page = 1, queryOverride = null) {
+      currentPage = page;
+      const searchInput = document.getElementById('searchInput');
+      currentQuery = queryOverride !== null ? queryOverride : searchInput.value.trim();
+      searchInput.value = currentQuery;
+
+      const category = document.getElementById('genreFilter').value;
+      const year = document.getElementById('yearFilter').value;
+      const translator = document.getElementById('translatorFilter').value;
+      const sort = document.getElementById('sortFilter').value;
+
+      document.getElementById('searchLoading').style.display = 'block';
+      document.getElementById('movieGrid').innerHTML = '';
+
+      try {
+        const filters = { page, limit: 20 };
+        if (category !== 'All') filters.category = category;
+        if (year !== 'All') filters.year = year;
+        if (translator !== 'All') filters.translator = translator;
+        if (sort !== 'Relevance') filters.sort = sort;
+
+        const result = await RebaNowAPI.search(currentQuery, filters);
+
+        // Update results count
+        const total = result.pagination?.totalCount || 0;
+        document.getElementById('resultsCount').textContent = currentQuery
+          ? `${total} result${total !== 1 ? 's' : ''} for "${currentQuery}"`
+          : `${total} movie${total !== 1 ? 's' : ''} available`;
+
+        // Render movies
+        renderMovies(result.data || []);
+
+        // Render pagination
+        renderPagination(result.pagination);
+
+        // Update active filters
+        renderActiveFilters({ category, year, translator });
+
+      } catch (error) {
+        document.getElementById('resultsCount').textContent = 'Search failed. Please try again.';
+        document.getElementById('movieGrid').innerHTML = `<p style="color:#ff1a1a;grid-column:1/-1;text-align:center;">${error.message}</p>`;
+      } finally {
+        document.getElementById('searchLoading').style.display = 'none';
+      }
+    }
+
+    function renderMovies(movies) {
+      const grid = document.getElementById('movieGrid');
+      if (movies.length === 0) {
+        grid.innerHTML = '<p style="color:#666;grid-column:1/-1;text-align:center;padding:2rem;">No movies found.</p>';
+        return;
+      }
+
+      grid.innerHTML = movies.map(m => `
+        <div class="movie-card" onclick="window.location.href='movie.html?id=${m.id}'">
+          <img src="${m.poster_url}" alt="${escapeHtml(m.title)}">
+          <div class="info">
+            <h4>${escapeHtml(m.title)}</h4>
+            <p><span class="stars">${ratingStarsHTML(m.rating)}</span> ${m.release_year || ''}</p>
+            <p>${m.translator_name ? 'Dubbed by: ' + escapeHtml(m.translator_name) : ''}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPagination(pagination) {
+      const container = document.getElementById('pagination');
+      if (!pagination || pagination.totalPages <= 1) {
+        container.innerHTML = '';
+        return;
+      }
+
+      let html = '';
+      for (let i = 1; i <= Math.min(pagination.totalPages, 10); i++) {
+        html += `<span class="page-item ${i === pagination.currentPage ? 'active' : ''}" onclick="performSearch(${i})">${i}</span>`;
+      }
+      if (pagination.totalPages > 10) {
+        html += `<span class="page-item">...</span>`;
+        html += `<span class="page-item" onclick="performSearch(${pagination.totalPages})">${pagination.totalPages}</span>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderActiveFilters(filters) {
+      const container = document.getElementById('activeFilters');
+      let html = '';
+      if (filters.category && filters.category !== 'All') {
+        html += `<span class="filter-tag" onclick="clearFilter('genreFilter')">${filters.category} <i class="fas fa-times"></i></span>`;
+      }
+      if (filters.year && filters.year !== 'All') {
+        html += `<span class="filter-tag" onclick="clearFilter('yearFilter')">${filters.year} <i class="fas fa-times"></i></span>`;
+      }
+      if (filters.translator && filters.translator !== 'All') {
+        html += `<span class="filter-tag" onclick="clearFilter('translatorFilter')">${filters.translator} <i class="fas fa-times"></i></span>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function clearFilter(selectId) {
+      document.getElementById(selectId).value = 'All';
+      performSearch(1);
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Recent search tags
+    // Note: Now loaded dynamically via loadFilters()
+    // Click handlers are set via onclick in renderRecentSearches()
+
+    // Init
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadFilters();
+
+      // Check URL params for initial search
+      const urlParams = new URLSearchParams(window.location.search);
+      const q = urlParams.get('q');
+      if (q) {
+        document.querySelector('.search-bar input').value = q;
+      }
+
+      // Initial search (load all movies)
+      performSearch(1);
+
+      // Search button
+      document.querySelector('.search-bar button').addEventListener('click', () => performSearch(1));
+
+      // Enter key in search
+      document.querySelector('.search-bar input').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') performSearch(1);
+      });
+
+      // Filter changes
+      ['genreFilter', 'yearFilter', 'translatorFilter', 'sortFilter'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => performSearch(1));
+      });
+    });
+  </script>
+</body>
+</html>
