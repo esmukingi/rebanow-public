@@ -2,7 +2,7 @@
  * RebaNow Frontend API Client
  * Shared across all public pages
  */
-const API_BASE = 'https://rebanow.onrender.com/api';
+const API_BASE = 'http://localhost:3000/api';
 
 const RebaNowAPI = {
   /**
